@@ -28,7 +28,6 @@ Autor: Juan Beterette.
 | `modelo/replicar_modelo.m` | Corre el modelo con las dos calibraciones, imprime el Cuadro 3 y exporta las IRF (`irf_2011.csv`, `irf_2026.csv`, `cuadro3_modelo.csv`) |
 | `datos/` | Bases mensual y trimestral y resultados que generan los scripts |
 | `figuras/` | Las cuatro figuras del paper |
-| `paper/` | Paper en LaTeX y PDF |
 
 ## Cómo replicar
 
