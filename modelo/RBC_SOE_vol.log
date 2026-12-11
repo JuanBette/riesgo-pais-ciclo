@@ -1,0 +1,163 @@
+Starting preprocessing of the model file ...
+Found 19 equation(s).
+Evaluating expressions...done
+Computing static model derivatives (order 1).
+Computing dynamic model derivatives (order 3).
+Processing outputs ...
+done
+Preprocessing completed.
+
+STEADY-STATE RESULTS:
+
+c       		 0.627102
+y       		 0.766435
+inv     		 0.136497
+k       		 1.08762
+h       		 0.650046
+d       		 0.0283581
+r       		 0.1
+a       		 0
+A       		 1
+mu      		 10.1847
+m       		 0
+sig     		 -2.12026
+adj     		 0
+tb      		 0.00283581
+tb_y    		 0.37
+y_pct   		 -26.6006
+c_pct   		 -46.6646
+inv_pct 		 -199.145
+h_pct   		 -43.0712
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+
+       1.543e-15       -1.543e-15                0
+           0.476            0.476                0
+           0.505            0.505                0
+            0.84             0.84                0
+            0.91             0.91                0
+          0.9543           0.9543                0
+           1.157            1.157                0
+           2.348            2.348                0
+       6.945e+16       -6.945e+16                0
+
+
+There are 3 eigenvalue(s) larger than 1 in modulus 
+for 3 forward-looking variable(s)
+
+The rank condition is verified.
+
+
+MODEL SUMMARY
+
+  Number of variables:         19
+  Number of stochastic shocks: 3
+  Number of state variables:   6
+  Number of jumpers:           3
+  Number of static variables:  11
+
+
+MATRIX OF COVARIANCE OF EXOGENOUS SHOCKS
+Variables       eps_a       u_m     u_sig
+eps_a        1.000000  0.000000  0.000000
+u_m          0.000000  1.000000  0.000000
+u_sig        0.000000  0.000000  1.000000
+
+<a href="matlab: opentoline('C:\dynare\4.6.4\matlab\simult_.m',154,1)">154 </a>            mexErrCheck('A_times_B_kronecker_C', err);
+
+
+
+if system_dependent('IsDebugMode')==1, dbcont; end
+if system_dependent('IsDebugMode')==1, dbcont; end
+if system_dependent('IsDebugMode')==1, dbquit; end
+probar_calibracion
+Using 64-bit preprocessor
+Starting Dynare (version 4.6.4).
+Calling Dynare with arguments: noclearall nograph -DVOL=2011
+Starting preprocessing of the model file ...
+Found 19 equation(s).
+Evaluating expressions...done
+Computing static model derivatives (order 1).
+Computing dynamic model derivatives (order 3).
+terminate called after throwing an instance of 'std::filesystem::__cxx11::filesystem_error'
+  what():  filesystem error: cannot remove all [YjLu0asVxy]
+
+{Error using <a href="matlab:matlab.internal.language.introspective.errorDocCallback('dynare', 'C:\dynare\4.6.4\matlab\dynare.m', 282)" style="font-weight:bold">dynare</a> (<a href="matlab: opentoline('C:\dynare\4.6.4\matlab\dynare.m',282,0)">line 282</a>)
+Dynare: preprocessing failed
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('probar_calibracion', 'C:\Users\BETTE\OneDrive\Universidad_UCEMA\12-Macro_aplicada\Proyecto_Final\github_repo\modelo\probar_calibracion.m', 10)" style="font-weight:bold">probar_calibracion</a> (<a href="matlab: opentoline('C:\Users\BETTE\OneDrive\Universidad_UCEMA\12-Macro_aplicada\Proyecto_Final\github_repo\modelo\probar_calibracion.m',10,0)">line 10</a>)
+    eval(sprintf('dynare RBC_SOE_vol noclearall nograph -DVOL=%s', cal{1}));
+} 
+probar_calibracion
+Using 64-bit preprocessor
+Starting Dynare (version 4.6.4).
+Calling Dynare with arguments: noclearall nograph -DVOL=2011
+Starting preprocessing of the model file ...
+Found 19 equation(s).
+Evaluating expressions...done
+Computing static model derivatives (order 1).
+Computing dynamic model derivatives (order 3).
+Processing outputs ...
+done
+Preprocessing completed.
+
+
+STEADY-STATE RESULTS:
+
+c       		 0.627102
+y       		 0.766435
+inv     		 0.136497
+k       		 1.08762
+h       		 0.650046
+d       		 0.0283581
+r       		 0.1
+a       		 0
+A       		 1
+mu      		 10.1847
+m       		 0
+sig     		 -2.12026
+adj     		 0
+tb      		 0.00283581
+tb_y    		 0.37
+y_pct   		 -26.6006
+c_pct   		 -46.6646
+inv_pct 		 -199.145
+h_pct   		 -43.0712
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+
+       1.543e-15       -1.543e-15                0
+           0.476            0.476                0
+           0.505            0.505                0
+            0.84             0.84                0
+            0.91             0.91                0
+          0.9543           0.9543                0
+           1.157            1.157                0
+           2.348            2.348                0
+       6.945e+16       -6.945e+16                0
+
+
+There are 3 eigenvalue(s) larger than 1 in modulus 
+for 3 forward-looking variable(s)
+
+The rank condition is verified.
+
+
+MODEL SUMMARY
+
+  Number of variables:         19
+  Number of stochastic shocks: 3
+  Number of state variables:   6
+  Number of jumpers:           3
+  Number of static variables:  11
+
+
+MATRIX OF COVARIANCE OF EXOGENOUS SHOCKS
+Variables       eps_a       u_m     u_sig
+eps_a        1.000000  0.000000  0.000000
+u_m          0.000000  1.000000  0.000000
+u_sig        0.000000  0.000000  1.000000
+
+Total computing time : 1h53m08s

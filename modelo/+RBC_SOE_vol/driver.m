@@ -1,0 +1,365 @@
+%
+% Status : main Dynare file
+%
+% Warning : this file is generated automatically by Dynare
+%           from model file (.mod)
+
+tic0 = tic;
+% Define global variables.
+global M_ options_ oo_ estim_params_ bayestopt_ dataset_ dataset_info estimation_info ys0_ ex0_
+options_ = [];
+M_.fname = 'RBC_SOE_vol';
+M_.dynare_version = '4.6.4';
+oo_.dynare_version = '4.6.4';
+options_.dynare_version = '4.6.4';
+%
+% Some global variables initialization
+%
+global_initialization;
+diary off;
+options_.nograph = true;
+M_.exo_names = cell(3,1);
+M_.exo_names_tex = cell(3,1);
+M_.exo_names_long = cell(3,1);
+M_.exo_names(1) = {'eps_a'};
+M_.exo_names_tex(1) = {'eps\_a'};
+M_.exo_names_long(1) = {'eps_a'};
+M_.exo_names(2) = {'u_m'};
+M_.exo_names_tex(2) = {'u\_m'};
+M_.exo_names_long(2) = {'u_m'};
+M_.exo_names(3) = {'u_sig'};
+M_.exo_names_tex(3) = {'u\_sig'};
+M_.exo_names_long(3) = {'u_sig'};
+M_.endo_names = cell(19,1);
+M_.endo_names_tex = cell(19,1);
+M_.endo_names_long = cell(19,1);
+M_.endo_names(1) = {'c'};
+M_.endo_names_tex(1) = {'c'};
+M_.endo_names_long(1) = {'c'};
+M_.endo_names(2) = {'y'};
+M_.endo_names_tex(2) = {'y'};
+M_.endo_names_long(2) = {'y'};
+M_.endo_names(3) = {'inv'};
+M_.endo_names_tex(3) = {'inv'};
+M_.endo_names_long(3) = {'inv'};
+M_.endo_names(4) = {'k'};
+M_.endo_names_tex(4) = {'k'};
+M_.endo_names_long(4) = {'k'};
+M_.endo_names(5) = {'h'};
+M_.endo_names_tex(5) = {'h'};
+M_.endo_names_long(5) = {'h'};
+M_.endo_names(6) = {'d'};
+M_.endo_names_tex(6) = {'d'};
+M_.endo_names_long(6) = {'d'};
+M_.endo_names(7) = {'r'};
+M_.endo_names_tex(7) = {'r'};
+M_.endo_names_long(7) = {'r'};
+M_.endo_names(8) = {'a'};
+M_.endo_names_tex(8) = {'a'};
+M_.endo_names_long(8) = {'a'};
+M_.endo_names(9) = {'A'};
+M_.endo_names_tex(9) = {'A'};
+M_.endo_names_long(9) = {'A'};
+M_.endo_names(10) = {'mu'};
+M_.endo_names_tex(10) = {'mu'};
+M_.endo_names_long(10) = {'mu'};
+M_.endo_names(11) = {'m'};
+M_.endo_names_tex(11) = {'m'};
+M_.endo_names_long(11) = {'m'};
+M_.endo_names(12) = {'sig'};
+M_.endo_names_tex(12) = {'sig'};
+M_.endo_names_long(12) = {'sig'};
+M_.endo_names(13) = {'adj'};
+M_.endo_names_tex(13) = {'adj'};
+M_.endo_names_long(13) = {'adj'};
+M_.endo_names(14) = {'tb'};
+M_.endo_names_tex(14) = {'tb'};
+M_.endo_names_long(14) = {'tb'};
+M_.endo_names(15) = {'tb_y'};
+M_.endo_names_tex(15) = {'tb\_y'};
+M_.endo_names_long(15) = {'tb_y'};
+M_.endo_names(16) = {'y_pct'};
+M_.endo_names_tex(16) = {'y\_pct'};
+M_.endo_names_long(16) = {'y_pct'};
+M_.endo_names(17) = {'c_pct'};
+M_.endo_names_tex(17) = {'c\_pct'};
+M_.endo_names_long(17) = {'c_pct'};
+M_.endo_names(18) = {'inv_pct'};
+M_.endo_names_tex(18) = {'inv\_pct'};
+M_.endo_names_long(18) = {'inv_pct'};
+M_.endo_names(19) = {'h_pct'};
+M_.endo_names_tex(19) = {'h\_pct'};
+M_.endo_names_long(19) = {'h_pct'};
+M_.endo_partitions = struct();
+M_.param_names = cell(20,1);
+M_.param_names_tex = cell(20,1);
+M_.param_names_long = cell(20,1);
+M_.param_names(1) = {'sigma'};
+M_.param_names_tex(1) = {'sigma'};
+M_.param_names_long(1) = {'sigma'};
+M_.param_names(2) = {'beta'};
+M_.param_names_tex(2) = {'beta'};
+M_.param_names_long(2) = {'beta'};
+M_.param_names(3) = {'omega'};
+M_.param_names_tex(3) = {'omega'};
+M_.param_names_long(3) = {'omega'};
+M_.param_names(4) = {'alpha'};
+M_.param_names_tex(4) = {'alpha'};
+M_.param_names_long(4) = {'alpha'};
+M_.param_names(5) = {'delta'};
+M_.param_names_tex(5) = {'delta'};
+M_.param_names_long(5) = {'delta'};
+M_.param_names(6) = {'phi'};
+M_.param_names_tex(6) = {'phi'};
+M_.param_names_long(6) = {'phi'};
+M_.param_names(7) = {'psi1'};
+M_.param_names_tex(7) = {'psi1'};
+M_.param_names_long(7) = {'psi1'};
+M_.param_names(8) = {'rstar'};
+M_.param_names_tex(8) = {'rstar'};
+M_.param_names_long(8) = {'rstar'};
+M_.param_names(9) = {'eta_k'};
+M_.param_names_tex(9) = {'eta\_k'};
+M_.param_names_long(9) = {'eta_k'};
+M_.param_names(10) = {'dbar'};
+M_.param_names_tex(10) = {'dbar'};
+M_.param_names_long(10) = {'dbar'};
+M_.param_names(11) = {'dy'};
+M_.param_names_tex(11) = {'dy'};
+M_.param_names_long(11) = {'dy'};
+M_.param_names(12) = {'ybar'};
+M_.param_names_tex(12) = {'ybar'};
+M_.param_names_long(12) = {'ybar'};
+M_.param_names(13) = {'kh_ss'};
+M_.param_names_tex(13) = {'kh\_ss'};
+M_.param_names_long(13) = {'kh_ss'};
+M_.param_names(14) = {'h_ss'};
+M_.param_names_tex(14) = {'h\_ss'};
+M_.param_names_long(14) = {'h_ss'};
+M_.param_names(15) = {'rho_a'};
+M_.param_names_tex(15) = {'rho\_a'};
+M_.param_names_long(15) = {'rho_a'};
+M_.param_names(16) = {'sig_a'};
+M_.param_names_tex(16) = {'sig\_a'};
+M_.param_names_long(16) = {'sig_a'};
+M_.param_names(17) = {'rho_m'};
+M_.param_names_tex(17) = {'rho\_m'};
+M_.param_names_long(17) = {'rho_m'};
+M_.param_names(18) = {'sig_bar'};
+M_.param_names_tex(18) = {'sig\_bar'};
+M_.param_names_long(18) = {'sig_bar'};
+M_.param_names(19) = {'rho_sig'};
+M_.param_names_tex(19) = {'rho\_sig'};
+M_.param_names_long(19) = {'rho_sig'};
+M_.param_names(20) = {'eta_sig'};
+M_.param_names_tex(20) = {'eta\_sig'};
+M_.param_names_long(20) = {'eta_sig'};
+M_.param_partitions = struct();
+M_.exo_det_nbr = 0;
+M_.exo_nbr = 3;
+M_.endo_nbr = 19;
+M_.param_nbr = 20;
+M_.orig_endo_nbr = 19;
+M_.aux_vars = [];
+M_.predetermined_variables = [ 4 ];
+M_.Sigma_e = zeros(3, 3);
+M_.Correlation_matrix = eye(3, 3);
+M_.H = 0;
+M_.Correlation_matrix_ME = 1;
+M_.sigma_e_is_diagonal = true;
+M_.det_shocks = [];
+options_.linear = false;
+options_.block = false;
+options_.bytecode = false;
+options_.use_dll = false;
+options_.linear_decomposition = false;
+M_.nonzero_hessian_eqs = [1 3 4 5 6 7 8 9 10 13 15 16 17 18 19];
+M_.hessian_eq_zero = isempty(M_.nonzero_hessian_eqs);
+M_.orig_eq_nbr = 19;
+M_.eq_nbr = 19;
+M_.ramsey_eq_nbr = 0;
+M_.set_auxiliary_variables = exist(['./+' M_.fname '/set_auxiliary_variables.m'], 'file') == 2;
+M_.epilogue_names = {};
+M_.epilogue_var_list_ = {};
+M_.orig_maximum_endo_lag = 1;
+M_.orig_maximum_endo_lead = 1;
+M_.orig_maximum_exo_lag = 0;
+M_.orig_maximum_exo_lead = 0;
+M_.orig_maximum_exo_det_lag = 0;
+M_.orig_maximum_exo_det_lead = 0;
+M_.orig_maximum_lag = 1;
+M_.orig_maximum_lead = 1;
+M_.orig_maximum_lag_with_diffs_expanded = 1;
+M_.lead_lag_incidence = [
+ 0 7 0;
+ 0 8 26;
+ 0 9 0;
+ 1 10 27;
+ 0 11 0;
+ 2 12 0;
+ 3 13 0;
+ 4 14 0;
+ 0 15 0;
+ 0 16 28;
+ 5 17 0;
+ 6 18 0;
+ 0 19 0;
+ 0 20 0;
+ 0 21 0;
+ 0 22 0;
+ 0 23 0;
+ 0 24 0;
+ 0 25 0;]';
+M_.nstatic = 11;
+M_.nfwrd   = 2;
+M_.npred   = 5;
+M_.nboth   = 1;
+M_.nsfwrd   = 3;
+M_.nspred   = 6;
+M_.ndynamic   = 8;
+M_.dynamic_tmp_nbr = [9; 19; 16; 3; ];
+M_.model_local_variables_dynamic_tt_idxs = {
+};
+M_.equations_tags = {
+  1 , 'name' , 'y' ;
+  2 , 'name' , 'inv' ;
+  3 , 'name' , 'adj' ;
+  4 , 'name' , '4' ;
+  5 , 'name' , '5' ;
+  6 , 'name' , 'mu' ;
+  7 , 'name' , '7' ;
+  8 , 'name' , '8' ;
+  9 , 'name' , 'r' ;
+  10 , 'name' , 'm' ;
+  11 , 'name' , 'sig' ;
+  12 , 'name' , 'a' ;
+  13 , 'name' , 'A' ;
+  14 , 'name' , 'tb' ;
+  15 , 'name' , 'tb_y' ;
+  16 , 'name' , 'y_pct' ;
+  17 , 'name' , 'c_pct' ;
+  18 , 'name' , 'inv_pct' ;
+  19 , 'name' , 'h_pct' ;
+};
+M_.mapping.c.eqidx = [4 6 14 17 ];
+M_.mapping.y.eqidx = [1 4 5 8 14 15 16 ];
+M_.mapping.inv.eqidx = [2 4 14 18 ];
+M_.mapping.k.eqidx = [1 2 3 8 ];
+M_.mapping.h.eqidx = [1 5 6 19 ];
+M_.mapping.d.eqidx = [4 9 ];
+M_.mapping.r.eqidx = [4 5 7 9 ];
+M_.mapping.a.eqidx = [12 13 ];
+M_.mapping.A.eqidx = [1 13 ];
+M_.mapping.mu.eqidx = [6 7 8 ];
+M_.mapping.m.eqidx = [9 10 ];
+M_.mapping.sig.eqidx = [10 11 ];
+M_.mapping.adj.eqidx = [3 4 14 ];
+M_.mapping.tb.eqidx = [14 15 ];
+M_.mapping.tb_y.eqidx = [15 ];
+M_.mapping.y_pct.eqidx = [16 ];
+M_.mapping.c_pct.eqidx = [17 ];
+M_.mapping.inv_pct.eqidx = [18 ];
+M_.mapping.h_pct.eqidx = [19 ];
+M_.mapping.eps_a.eqidx = [12 ];
+M_.mapping.u_m.eqidx = [10 ];
+M_.mapping.u_sig.eqidx = [11 ];
+M_.static_and_dynamic_models_differ = false;
+M_.has_external_function = false;
+M_.state_var = [4 6 7 8 11 12 ];
+M_.exo_names_orig_ord = [1:3];
+M_.maximum_lag = 1;
+M_.maximum_lead = 1;
+M_.maximum_endo_lag = 1;
+M_.maximum_endo_lead = 1;
+oo_.steady_state = zeros(19, 1);
+M_.maximum_exo_lag = 0;
+M_.maximum_exo_lead = 0;
+oo_.exo_steady_state = zeros(3, 1);
+M_.params = NaN(20, 1);
+M_.endo_trends = struct('deflator', cell(19, 1), 'log_deflator', cell(19, 1), 'growth_factor', cell(19, 1), 'log_growth_factor', cell(19, 1));
+M_.NNZDerivatives = [63; 60; 44; ];
+M_.static_tmp_nbr = [5; 1; 0; 0; ];
+M_.model_local_variables_static_tt_idxs = {
+};
+M_.params(1) = 2;
+sigma = M_.params(1);
+M_.params(3) = 1.6;
+omega = M_.params(3);
+M_.params(4) = 0.32;
+alpha = M_.params(4);
+M_.params(5) = 0.1255;
+delta = M_.params(5);
+M_.params(8) = 0.10;
+rstar = M_.params(8);
+M_.params(2) = 1/(1+M_.params(8));
+beta = M_.params(2);
+M_.params(11) = 0.037;
+dy = M_.params(11);
+M_.params(6) = 5.6;
+phi = M_.params(6);
+M_.params(7) = 1.4;
+psi1 = M_.params(7);
+M_.params(15) = 0.84;
+rho_a = M_.params(15);
+M_.params(16) = 0.032;
+sig_a = M_.params(16);
+M_.params(9) = 0.42;
+eta_k = M_.params(9);
+M_.params(17) = 0.91;
+rho_m = M_.params(17);
+M_.params(18) = (-2.120263536200091);
+sig_bar = M_.params(18);
+M_.params(19) = 0.476;
+rho_sig = M_.params(19);
+M_.params(20) = 1.19;
+eta_sig = M_.params(20);
+M_.params(13) = ((M_.params(8)+M_.params(5))/M_.params(4))^(1/(M_.params(4)-1));
+kh_ss = M_.params(13);
+M_.params(14) = ((1-M_.params(4))*M_.params(13)^M_.params(4)/(1+M_.params(8)*M_.params(9)/(1+M_.params(8))))^(1/(M_.params(3)-1));
+h_ss = M_.params(14);
+M_.params(12) = M_.params(13)^M_.params(4)*M_.params(14);
+ybar = M_.params(12);
+M_.params(10) = M_.params(11)*M_.params(12);
+dbar = M_.params(10);
+%
+% SHOCKS instructions
+%
+M_.exo_det_length = 0;
+M_.Sigma_e(1, 1) = (1)^2;
+M_.Sigma_e(2, 2) = (1)^2;
+M_.Sigma_e(3, 3) = (1)^2;
+steady;
+oo_.dr.eigval = check(M_,options_,oo_);
+set_dynare_seed(1);
+options_.k_order_solver = true;
+options_.irf = 12;
+options_.order = 3;
+options_.pruning = true;
+options_.replic = 30000;
+var_list_ = {'y_pct';'c_pct';'inv_pct';'h_pct';'tb_y';'r'};
+[info, oo_, options_, M_] = stoch_simul(M_, options_, oo_, var_list_);
+save('RBC_SOE_vol_results.mat', 'oo_', 'M_', 'options_');
+if exist('estim_params_', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'estim_params_', '-append');
+end
+if exist('bayestopt_', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'bayestopt_', '-append');
+end
+if exist('dataset_', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'dataset_', '-append');
+end
+if exist('estimation_info', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'estimation_info', '-append');
+end
+if exist('dataset_info', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'dataset_info', '-append');
+end
+if exist('oo_recursive_', 'var') == 1
+  save('RBC_SOE_vol_results.mat', 'oo_recursive_', '-append');
+end
+
+
+disp(['Total computing time : ' dynsec2hms(toc(tic0)) ]);
+if ~isempty(lastwarn)
+  disp('Note: warning(s) encountered in MATLAB/Octave code')
+end
